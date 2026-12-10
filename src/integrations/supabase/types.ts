@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           id: number
           precio_unitario: number
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -47,6 +48,7 @@ export type Database = {
           nombre: string
           rnc_cedula: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -73,6 +75,7 @@ export type Database = {
           dias: number
           id: number
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -98,6 +101,7 @@ export type Database = {
           precio: number
           subtotal: number
         }
+        ComputedFields: never
         Insert: {
           articulo_id: number
           cantidad: number
@@ -155,6 +159,7 @@ export type Database = {
           total: number
           vendedor_id: number
         }
+        ComputedFields: never
         Insert: {
           cliente_id: number
           comentario?: string
@@ -218,6 +223,7 @@ export type Database = {
           id: string
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -238,6 +244,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -258,6 +265,7 @@ export type Database = {
           id: number
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           comision?: number
@@ -294,6 +302,7 @@ export type Database = {
           vendedor: string | null
           vendedor_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "factura_detalle_articulo_id_fkey"
@@ -360,6 +369,7 @@ export type Database = {
           vendedor: string | null
           vendedor_id: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "facturas_cliente_id_fkey"
