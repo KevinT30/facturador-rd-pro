@@ -6,6 +6,7 @@ import { formatFecha, formatRD, padId } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AnularButton } from "@/components/anular-button";
+import { InvoiceDownload } from "@/components/invoice-download";
 
 export const Route = createFileRoute("/_authenticated/facturas/$id")({
   head: () => ({
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/facturas/$id")({
       { name: "description", content: "Vista de impresión de la factura." },
       { property: "og:title", content: "Factura · FacturaPro" },
       { property: "og:description", content: "Vista de impresión de la factura." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: VerFactura,
@@ -21,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/facturas/$id")({
 
 function VerFactura() {
   const { id } = Route.useParams();
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["factura", id],
     queryFn: async () => {
       const [f, l] = await Promise.all([
@@ -29,13 +32,15 @@ function VerFactura() {
         supabase.from("v_factura_lineas").select("*").eq("factura_id", Number(id)).order("id"),
       ]);
       if (f.error) throw f.error;
+      if (l.error) throw l.error;
       return { f: f.data, lineas: l.data ?? [] };
     },
   });
 
   if (isLoading) return <p className="text-muted-foreground">Cargando…</p>;
+  if (isError) return <p className="text-destructive">No se pudo cargar la factura. Actualiza la página para intentar de nuevo.</p>;
   const f = data?.f;
-  if (!f) return <p className="text-muted-foreground">La factura no existe.</p>;
+  if (!data || !f || f.id === null) return <p className="text-muted-foreground">La factura no existe.</p>;
   const anulada = f.estado === "Anulada";
 
   return (
@@ -46,8 +51,9 @@ function VerFactura() {
             <ArrowLeft className="h-4 w-4" /> Facturas
           </Link>
         </Button>
-        <div className="flex gap-2">
-          {!anulada && <AnularButton id={f.id!} />}
+        <div className="flex flex-wrap gap-2">
+          {!anulada && <AnularButton id={f.id} />}
+          <InvoiceDownload invoice={f} lines={data.lineas} />
           <Button onClick={() => window.print()}>
             <Printer className="h-4 w-4" /> Imprimir / Guardar PDF
           </Button>
@@ -74,7 +80,7 @@ function VerFactura() {
           </div>
           <div className="text-right">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Factura</p>
-            <p className="text-2xl font-bold">#{padId(f.id!)}</p>
+            <p className="text-2xl font-bold">#{padId(f.id)}</p>
             <Badge variant={anulada ? "destructive" : "default"} className="mt-1">
               {f.estado}
             </Badge>
