@@ -13,3 +13,4 @@
 - Records are never deleted (no DELETE grant/policy); status via `activo`. Why: preserve historical invoices.
 - Roles live in `public.user_roles` checked with `has_role()`; catalog writes are admin-only via RLS. First signup becomes admin in `handle_new_user` trigger.
 - Invoice PDFs are generated from saved invoice data with pdf-lib and an embedded Unicode font; prepare the Blob before the download click to preserve mobile user activation.
+- Profile reads are limited by database policy to the current user or an administrator; retain administrator visibility for user management.

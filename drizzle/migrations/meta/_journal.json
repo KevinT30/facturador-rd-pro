@@ -15,6 +15,13 @@
       "when": 1792083662497,
       "tag": "0001_facturacion",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796943130853,
+      "tag": "0002_restrict_profile_reads",
+      "breakpoints": true
     }
   ]
 }
